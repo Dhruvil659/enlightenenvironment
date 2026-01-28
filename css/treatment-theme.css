@@ -1,0 +1,497 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Alata', sans-serif;
+    
+}
+
+div#navtoggler{  /* Sample burger icon to toggle menu state */
+  z-index: 9;
+  display: block;
+  position: relative;
+  font-size: 8px;
+  /* change font size to change label dimensions. Leave width/height below alone */
+  width: 4em;
+  height: 2.5em;
+  top: 0;
+  left: 0;
+  text-indent: -1000px;
+  border: 0.6em solid white;
+  /* border color */
+  border-width: 0.6em 0;
+  cursor: pointer;
+}
+div#navtoggler::before{ /* Sample burger icon */
+  /* inner strip inside label */
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 0.6em;
+  top: 50%;
+  margin-top: -0.3em;
+  left: 0;
+  background: white; /* stripes background color. Change to match border color of parent label above */
+}
+nav#ddfullscreenmenu{ /* Full screen nav menu */
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  -webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+  -webkit-transform: scale(0.9);  /* initially scale down nav size */
+  transform: scale(0.9);
+  background: rgba(100, 100, 100, 1); /* menu background color */
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+	z-index: 100000;
+  opacity: 0;
+  overflow: hidden;
+  overflow-y: auto;
+	text-align: center;
+  -webkit-transition: visibility 0s 0.5s, opacity 0.5s, -webkit-transform 0.5s;
+  transition: visibility 0s 0.5s, opacity 0.5s, transform 0.5s;
+}
+nav#ddfullscreenmenu.openmenu{ /* open menu class */
+	visibility: visible;
+	-webkit-transform: scale(1);
+	transform: scale(1);
+	opacity: 1;
+  -webkit-transition-delay: 0s;
+  -transition-delay: 0s;
+}
+nav#ddfullscreenmenu div#closex{ /* Large x close button inside nav */
+  width: 50px;
+  height: 50px;
+	overflow: hidden;
+  display: block;
+  position: absolute;
+  cursor: pointer;
+	text-indent: -1000px;
+  z-index: 10;
+  top: 5px;
+  right: 5px;
+}
+nav#ddfullscreenmenu div#closex::before, nav div#closex::after{ /* render large cross inside close button */
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  background: black;
+  top: 50%;
+  margin-top: -3px;
+  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+}
+nav#ddfullscreenmenu div#closex::after{ /* render large cross inside close button */
+  -webkit-transform: rotate(-135deg);
+  transform: rotate(-135deg);
+}
+div#ulwrapper{
+  position: relative;
+  width: 500px; /* menu UL width */
+  margin: auto;
+  -webkit-perspective: 500px;
+  perspective: 500px;
+  -webkit-perspective-origin: 50%;
+  perspective-origin: 50%;
+}
+nav#ddfullscreenmenu ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  font: bold 2em 'Bitter', sans-serif; /* use google font inside nav UL */
+	-webkit-transition: all 0.5s .1s;
+	transition: all 0.5s .1s;
+}
+nav#ddfullscreenmenu ul li{
+  margin-bottom: 25px;
+  position: relative;
+  display: block;
+}
+nav#ddfullscreenmenu ul li.header > a:after{ /* right arrow inside header LIs */
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  border: 8px solid darkred;
+  border-color: transparent transparent transparent darkred;
+}
+nav#ddfullscreenmenu ul.submenu{ /* style for non "first page" ULs */
+  position: absolute;
+  top: 0;
+  left: 0;
+	opacity: 0;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+}
+nav#ddfullscreenmenu ul li a,
+nav#ddfullscreenmenu ul li.breadcrumb{
+	text-decoration: none;
+  color: black; /* link color */
+  text-transform: uppercase;
+  padding: 10px;
+  display: block;
+  border-radius: 20px;
+  cursor: pointer;
+}
+nav#ddfullscreenmenu ul li.breadcrumb{
+  background: #eee;
+  position: relative;
+}
+nav#ddfullscreenmenu ul li.breadcrumb:after{ /* back arrow inside breadcrumb LI */
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 10px solid darkred;
+  border-color: transparent darkred transparent transparent;
+}
+nav#ddfullscreenmenu ul li a:hover{
+  background: #eee;
+}
+nav#ddfullscreenmenu ul.hidemenu{
+  transform: rotateY(30deg) translateZ(-5px) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+nav#ddfullscreenmenu ul.showmenu{
+  transform: translate3d(0,0,0) !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+.stick{ 
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.75);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 11%;
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+}
+.left {
+    top: 81px;
+    height: 100%;
+    float: left;
+    width: 15%;
+    margin-bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    position: fixed
+}
+.left a {
+    color: white;
+    display: block;
+    outline: none;
+    text-decoration: none;
+    font-weight: 300;
+    padding: 30 20;
+}
+.left a:hover {
+    text-decoration: underline;
+    border: solid 2px white;
+}
+h1 {
+    font-size: 36px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 24px;
+    
+}
+
+h4 {
+    font-size: 30px;
+}
+
+h5 {
+    font-size: 18px;
+}
+
+h6 {
+    font-size: 14px;
+}
+
+p {
+    font-size: 16px;
+    padding: 10px;
+    color: white;
+    font-weight: bold;letter-spacing: 0.5;
+}
+
+body {
+    background: url(../img/Services-bg.jpg) top center no-repeat;
+    background-size: cover;
+    overflow: visible;
+}
+
+.group{
+    display: flex;
+}
+@media only screen and (max-width: 550px) {
+    body .left {
+        width: 25%;
+        height: 100%;
+        position: fixed;
+    }
+
+    div.box {
+        padding-left: 120;
+        float: right;
+    }
+}
+.box {
+    padding-left: 16%;
+    font-size: 16px;
+    color: white;
+    padding-right: 20px;
+    width: 100%;
+    float: left;
+}
+
+.course {
+  float: left;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.course h3 {
+    letter-spacing: 1px;
+    padding: 10px 0px;
+    margin: 0 0 10 0;
+    font-size: 20px;
+    background-color: rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.preview {box-shadow: 0 10px 8px 0 rgba(0, 0, 0, 0.75);
+  padding: 12px;
+  text-align: left;
+    background-image: linear-gradient(315deg, #06bcfb 10%, #4884ee 90%);
+margin: 10px;
+    width: 100%;
+    justify-content: space-between;
+}
+.preview p{
+   
+}
+
+
+/* Responsive columns */
+@media screen and (max-width: 600px) {
+  .column {
+    width: 100%;
+    display: block;
+    margin-bottom: 20px;
+  }
+}
+
+.un {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+}
+@media(max-width: 768px) {
+    .course {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    .preview {
+        width: 100%
+    }
+        .un{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        justify-content: space-around;
+    }
+}
+.content p{
+    color: black;
+}
+.card{
+    position: relative;
+    cursor: pointer;
+    padding: 10px;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+
+.card .face{
+    width: 300px;
+    height: 200px;
+    transition: 0.5s;
+}
+
+.card .face.face1{
+    position: relative;
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    transform: translateY(100px);
+}
+
+.card:hover .face.face1{
+    background-color: #06bcfb;
+    background-image: linear-gradient(315deg, #06bcfb 0%, #4884ee 74%);
+    transform: translateY(0);
+}
+
+.card .face.face1 .content{
+    transition: 0.5s;
+}
+
+.card:hover .face.face1 .content{
+    opacity: 1;
+}
+
+.card .face.face1 .content img{
+    max-width: 100px;
+}
+
+.card .face.face1 .content h3{
+    margin: 10px 0 0;
+    padding: 0;
+    color: white;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+.card .face.face2{
+    position: relative;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    transform: translateY(-100px);
+}
+
+.card:hover .face.face2{
+    transform: translateY(0);
+}
+
+.card .face.face2 .content p{
+    margin: 0;
+    padding: 0;
+}
+
+.card .face.face2 .content a{
+    margin: 15px 0 0;
+    display:  inline-block;
+    text-decoration: none;
+    font-weight: 900;
+    color: #333;
+    padding: 5px;
+    border: 1px solid #333;
+}
+
+.card .face.face2 .content a:hover{
+    background: #333;
+    color: #fff;
+}
+.theory a {
+    border: 3px solid #333;
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 24px;
+    margin: 10px;
+    padding: 12px 32px 12px 82px;
+    position: relative;
+    text-decoration: none;
+    margin-left: 20px;
+    width: auto;
+}
+
+.theory a .label,
+.theory a .icon-arrow {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    perspective: 1000;
+    color: rgba(0, 0, 0, 0.7)
+}
+
+.theory a .label {
+    display: inline-block;
+    transition: transform .5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.theory a .icon-arrow {
+    fill: rgba(0, 0, 0, 0.7);
+    height: 15px;
+    top: 17px;
+    transition: transform .5s cubic-bezier(0.86, 0, 0.07, 1), opacity .4s cubic-bezier(0.86, 0, 0.07, 1);
+    width: 35px;
+}
+
+.theory a .icon-arrow.before {
+    left: 32px;
+    margin-right: 15px;
+    position: absolute;
+    transform-origin: left center;
+}
+
+.theory a .icon-arrow.after {
+    margin-left: 15px;
+    opacity: 0;
+    position: absolute;
+    right: 32px;
+    transform: translateX(75%) scaleX(0.1);
+    transform-origin: right center;
+}
+
+.theory a:hover .label {
+    transform: translateX(-52px);
+    color: white
+}
+
+.theory a:hover .icon-arrow.before {
+    opacity: 0;
+    transform: translateX(-75%) scaleX(0.1);
+    color: white
+}
+
+.theory a:hover .icon-arrow.after {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+    color: white
+}
+
+.theory a:active {
+    border-color: #FD6154;
+    color: #FD6154;
+}
+
+.theory a:active .icon-arrow {
+    fill: #FD6154;
+}
+
